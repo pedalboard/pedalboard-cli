@@ -60,7 +60,9 @@ enum Commands {
     Monitor,
     /// Flash a UF2 firmware file to the device (enters bootloader, uploads via bridge)
     Flash { file: PathBuf },
-    /// Switch operating mode: "studio" (full stack) or "gig" (audio-only minimal runtime)
+    /// Switch operating mode: "studio" (full stack) or "gig" (audio-only minimal runtime).
+    /// Note: switching back from gig mode requires the controller (A+F hold 3s)
+    /// or direct HTTP access via IP (WiFi and mDNS are stopped in gig mode).
     Mode {
         /// "studio" or "gig"
         mode: String,
