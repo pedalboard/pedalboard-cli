@@ -14,3 +14,25 @@ jobs:
       - run: cargo clippy -- -D warnings
       - run: cargo build
       - run: cargo test
+
+  build-arm64:
+    runs-on: ubuntu-24.04-arm
+    container: debian:bookworm
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install dependencies
+        run: |
+          apt-get update -qq
+          apt-get install -y --no-install-recommends \
+            curl ca-certificates build-essential pkg-config git
+          git config --global --add safe.directory /__w/pedalboard-cli/pedalboard-cli
+      - name: Install Rust
+        run: curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh -s -- -y --default-toolchain stable
+      - name: Build
+        env:
+          GIT_HASH: ${{ github.sha }}
+        run: ~/.cargo/bin/cargo build --release
+      - uses: actions/upload-artifact@v4
+        with:
+          name: pedalboard-cli-arm64
+          path: target/release/pedalboard-cli
