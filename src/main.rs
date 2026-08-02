@@ -60,9 +60,9 @@ enum Commands {
     Monitor,
     /// Flash a UF2 firmware file to the device (enters bootloader, uploads via bridge)
     Flash { file: PathBuf },
-    /// Switch between live mode (bridge controls audio) and design mode (MOD UI controls audio)
+    /// Switch operating mode: "studio" (full stack) or "gig" (audio-only minimal runtime)
     Mode {
-        /// "live" or "design"
+        /// "studio" or "gig"
         mode: String,
     },
 }
