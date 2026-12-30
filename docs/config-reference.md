@@ -298,7 +298,7 @@ encoders:
 | `mode` | `"preset_scroll"` | **Required** to select this mode. |
 | `label` | string | Shown on OLED overlay during scroll. |
 
-**Behavior:** Encoder values persist across preset switches and power cycles via EEPROM. Fast turning (acceleration) skips multiple steps but sends a single message with the final value. The OLED shows a large value overlay briefly on each turn.
+**Behavior:** Encoder values persist across preset switches. For the first 9 presets they also persist across power cycles via EEPROM. Fast turning (acceleration) skips multiple steps but sends a single message with the final value. The OLED shows a large value overlay briefly on each turn.
 
 ---
 
@@ -338,7 +338,7 @@ defaults:
     Gain: 64
 ```
 
-Omitted buttons default to off. Omitted encoders default to 0. After initial activation, runtime state is preserved in EEPROM across power cycles.
+Omitted buttons default to off. Omitted encoders default to 0. After initial activation, runtime state is preserved in EEPROM across power cycles for the first 9 presets.
 
 ---
 
